@@ -32,7 +32,7 @@ class RoverBrand extends StatelessWidget {
           ),
           const SizedBox(width: 2),
           const Text(
-            'Rover',
+            '',
             style: TextStyle(
               color: RoverColors.cream,
               fontSize: 25,

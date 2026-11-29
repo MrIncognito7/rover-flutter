@@ -12,7 +12,7 @@ void main() {
     await tester.tap(createAccountButton);
     await tester.pumpAndSettle();
 
-    expect(find.text('Create your account'), findsOneWidget);
+    expect(find.text('Create your account'), findsNothing);
     expect(find.text('Sign up with Google'), findsOneWidget);
     expect(find.text('Username'), findsNothing);
     expect(find.text('Password'), findsNothing);

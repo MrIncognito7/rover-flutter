@@ -32,9 +32,9 @@ class _SignInPageState extends State<SignInPage> {
   }) {
     return InputDecoration(
       hintText: hint,
-      hintStyle: const TextStyle(color: RoverColors.taupe),
+      hintStyle: const TextStyle(color: Colors.white),
       filled: true,
-      fillColor: RoverColors.surface,
+      fillColor: RoverColors.surface.withValues(alpha: 0.3),
       prefixIcon: Icon(prefixIcon, color: RoverColors.taupe, size: 20),
       suffixIcon: suffixIcon,
       enabledBorder: OutlineInputBorder(
@@ -75,9 +75,9 @@ class _SignInPageState extends State<SignInPage> {
                       const RoverBrand(),
                       const SizedBox(height: 42),
                       const Text(
-                        'YOUR NEXT JOURNEY STARTS HERE',
+                        '',
                         style: TextStyle(
-                          color: RoverColors.lavender,
+                          color: Colors.white,
                           fontSize: 11,
                           fontWeight: FontWeight.w700,
                           letterSpacing: 1.5,
@@ -87,7 +87,7 @@ class _SignInPageState extends State<SignInPage> {
                       const Text(
                         'Welcome back.',
                         style: TextStyle(
-                          color: RoverColors.cream,
+                          color: Colors.white,
                           fontSize: 32,
                           fontWeight: FontWeight.bold,
                           letterSpacing: -0.7,
@@ -97,7 +97,7 @@ class _SignInPageState extends State<SignInPage> {
                       const Text(
                         'Sign in to pick up where your journey left off.',
                         style: TextStyle(
-                          color: RoverColors.taupe,
+                          color: Colors.white,
                           fontSize: 14,
                           height: 1.5,
                         ),
@@ -106,9 +106,11 @@ class _SignInPageState extends State<SignInPage> {
                       Container(
                         padding: const EdgeInsets.all(20),
                         decoration: BoxDecoration(
-                          color: RoverColors.card,
+                          color: RoverColors.card.withValues(alpha: 0.4),
                           borderRadius: BorderRadius.circular(24),
-                          border: Border.all(color: RoverColors.border),
+                          border: Border.all(
+                            color: RoverColors.border.withValues(alpha: 0.4),
+                          ),
                         ),
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -116,7 +118,7 @@ class _SignInPageState extends State<SignInPage> {
                             const Text(
                               'Username',
                               style: TextStyle(
-                                color: RoverColors.cream,
+                                color: Colors.white,
                                 fontSize: 13,
                                 fontWeight: FontWeight.w600,
                               ),
@@ -125,7 +127,7 @@ class _SignInPageState extends State<SignInPage> {
                             TextFormField(
                               keyboardType: TextInputType.text,
                               textInputAction: TextInputAction.next,
-                              style: const TextStyle(color: RoverColors.cream),
+                              style: const TextStyle(color: Colors.white),
                               decoration: _inputDecoration(
                                 hint: 'Enter your username',
                                 prefixIcon: Icons.person_outline_rounded,
@@ -141,7 +143,7 @@ class _SignInPageState extends State<SignInPage> {
                             const Text(
                               'Password',
                               style: TextStyle(
-                                color: RoverColors.cream,
+                                color: Colors.white,
                                 fontSize: 13,
                                 fontWeight: FontWeight.w600,
                               ),
@@ -150,7 +152,7 @@ class _SignInPageState extends State<SignInPage> {
                             TextFormField(
                               obscureText: _obscurePassword,
                               textInputAction: TextInputAction.done,
-                              style: const TextStyle(color: RoverColors.cream),
+                              style: const TextStyle(color: Colors.white),
                               decoration: _inputDecoration(
                                 hint: 'Enter your password',
                                 prefixIcon: Icons.lock_outline_rounded,
@@ -160,7 +162,7 @@ class _SignInPageState extends State<SignInPage> {
                                       _obscurePassword = !_obscurePassword;
                                     });
                                   },
-                                  color: RoverColors.taupe,
+                                  color: Colors.white,
                                   icon: Icon(
                                     _obscurePassword
                                         ? Icons.visibility_outlined
@@ -184,7 +186,7 @@ class _SignInPageState extends State<SignInPage> {
                               child: TextButton(
                                 onPressed: _showNotConnectedMessage,
                                 style: TextButton.styleFrom(
-                                  foregroundColor: RoverColors.lavender,
+                                  foregroundColor: Colors.white,
                                   padding: const EdgeInsets.symmetric(
                                     vertical: 12,
                                   ),
@@ -197,8 +199,13 @@ class _SignInPageState extends State<SignInPage> {
                               child: ElevatedButton(
                                 onPressed: _submit,
                                 style: ElevatedButton.styleFrom(
-                                  backgroundColor: RoverColors.lavender,
-                                  foregroundColor: Colors.black,
+                                  backgroundColor: const Color.fromARGB(
+                                    51,
+                                    253,
+                                    252,
+                                    254,
+                                  ),
+                                  foregroundColor: Colors.white,
                                   elevation: 0,
                                   shape: RoundedRectangleBorder(
                                     borderRadius: BorderRadius.circular(16),
@@ -213,10 +220,7 @@ class _SignInPageState extends State<SignInPage> {
                                   children: [
                                     Text('Sign in'),
                                     SizedBox(width: 9),
-                                    Icon(
-                                      Icons.arrow_forward_rounded,
-                                      size: 19,
-                                    ),
+                                    Icon(Icons.arrow_forward_rounded, size: 19),
                                   ],
                                 ),
                               ),
@@ -227,22 +231,18 @@ class _SignInPageState extends State<SignInPage> {
                       const SizedBox(height: 22),
                       const Row(
                         children: [
-                          Expanded(
-                            child: Divider(color: RoverColors.border),
-                          ),
+                          Expanded(child: Divider(color: RoverColors.border)),
                           Padding(
                             padding: EdgeInsets.symmetric(horizontal: 14),
                             child: Text(
                               'or continue with',
                               style: TextStyle(
-                                color: RoverColors.taupe,
+                                color: Colors.white,
                                 fontSize: 12,
                               ),
                             ),
                           ),
-                          Expanded(
-                            child: Divider(color: RoverColors.border),
-                          ),
+                          Expanded(child: Divider(color: RoverColors.border)),
                         ],
                       ),
                       const SizedBox(height: 16),
@@ -251,8 +251,11 @@ class _SignInPageState extends State<SignInPage> {
                         child: OutlinedButton(
                           onPressed: _showNotConnectedMessage,
                           style: OutlinedButton.styleFrom(
-                            foregroundColor: RoverColors.cream,
-                            side: const BorderSide(color: RoverColors.border),
+                            backgroundColor: Colors.white.withValues(
+                              alpha: 0.7,
+                            ),
+                            foregroundColor: Colors.black,
+                            side: BorderSide.none,
                             shape: RoundedRectangleBorder(
                               borderRadius: BorderRadius.circular(16),
                             ),
@@ -263,7 +266,7 @@ class _SignInPageState extends State<SignInPage> {
                               Text(
                                 'G',
                                 style: TextStyle(
-                                  color: RoverColors.cream,
+                                  color: Colors.black,
                                   fontSize: 20,
                                   fontWeight: FontWeight.bold,
                                 ),
@@ -290,10 +293,7 @@ class _SignInPageState extends State<SignInPage> {
                         children: [
                           const Text(
                             'New to Rover? ',
-                            style: TextStyle(
-                              color: RoverColors.taupe,
-                              fontSize: 13,
-                            ),
+                            style: TextStyle(color: Colors.white, fontSize: 13),
                           ),
                           TextButton(
                             onPressed: () {
@@ -304,7 +304,7 @@ class _SignInPageState extends State<SignInPage> {
                               );
                             },
                             style: TextButton.styleFrom(
-                              foregroundColor: RoverColors.lavender,
+                              foregroundColor: Colors.white,
                               padding: EdgeInsets.zero,
                               minimumSize: Size.zero,
                               tapTargetSize: MaterialTapTargetSize.shrinkWrap,
@@ -322,7 +322,7 @@ class _SignInPageState extends State<SignInPage> {
                         '& Privacy Policy.',
                         textAlign: TextAlign.center,
                         style: TextStyle(
-                          color: RoverColors.taupe,
+                          color: Colors.white,
                           fontSize: 11,
                           height: 1.5,
                         ),
