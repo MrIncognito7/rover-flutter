@@ -61,6 +61,7 @@ class _SignInPageState extends State<SignInPage> {
     return Scaffold(
       backgroundColor: RoverColors.background,
       body: SafeArea(
+        top: false,
         child: AuthBackground(
           child: Center(
             child: ConstrainedBox(

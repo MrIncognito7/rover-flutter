@@ -1,6 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
 
-import 'package:roverv1/main.dart';
+import 'package:rover/main.dart';
 
 void main() {
   testWidgets('create account offers Google sign-up only', (tester) async {

@@ -8,6 +8,7 @@ class CreateAccountPage extends StatelessWidget {
   const CreateAccountPage({super.key});
 
   void _showGoogleSignUpMessage(BuildContext context) {
+    print("hellooooo");
     ScaffoldMessenger.of(context).showSnackBar(
       const SnackBar(
         content: Text('Google sign-up is not connected yet.'),
@@ -21,6 +22,7 @@ class CreateAccountPage extends StatelessWidget {
     return Scaffold(
       backgroundColor: RoverColors.background,
       body: SafeArea(
+        top: false,
         child: AuthBackground(
           child: LayoutBuilder(
             builder: (context, constraints) {
@@ -28,7 +30,7 @@ class CreateAccountPage extends StatelessWidget {
                 child: ConstrainedBox(
                   constraints: const BoxConstraints(maxWidth: 440),
                   child: SingleChildScrollView(
-                    padding: const EdgeInsets.fromLTRB(24, 28, 24, 24),
+                    padding: const EdgeInsets.fromLTRB(24, 48, 24, 24),
                     child: ConstrainedBox(
                       constraints: BoxConstraints(
                         minHeight: constraints.maxHeight - 52,
@@ -66,6 +68,7 @@ class CreateAccountPage extends StatelessWidget {
                               child: ElevatedButton(
                                 onPressed: () =>
                                     _showGoogleSignUpMessage(context),
+
                                 style: ElevatedButton.styleFrom(
                                   backgroundColor: Colors.white.withOpacity(
                                     0.7,

@@ -1,6 +1,6 @@
 {
-    "name": "roverv1",
-    "short_name": "roverv1",
+    "name": "Rover",
+    "short_name": "Rover",
     "start_url": ".",
     "display": "standalone",
     "background_color": "#0175C2",
