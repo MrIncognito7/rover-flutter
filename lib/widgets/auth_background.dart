@@ -17,7 +17,7 @@ class AuthBackground extends StatelessWidget {
         ImageFiltered(
           imageFilter: ui.ImageFilter.blur(sigmaX: 1.5, sigmaY: 1.8),
           child: Image.asset(
-            'assets/images/city_background_try.jpg',
+            'assets/images/sunset_background.jpg',
             fit: BoxFit.cover,
             alignment: Alignment.center,
             semanticLabel: 'City at night background',

@@ -11,36 +11,21 @@ class RoverBrand extends StatelessWidget {
   Widget build(BuildContext context) {
     return FittedBox(
       fit: BoxFit.scaleDown,
-      child: Row(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          ClipRRect(
-            borderRadius: BorderRadius.circular(iconSize * 0.12),
-            child: ColorFiltered(
-              colorFilter: const ColorFilter.mode(
-                RoverColors.cream,
-                BlendMode.srcIn,
-              ),
-              child: Image.asset(
-                'assets/images/rover_logo.png',
-                width: iconSize * 1,
-                height: iconSize,
-                fit: BoxFit.cover,
-                semanticLabel: 'Rover logo',
-              ),
-            ),
+      child: ClipRRect(
+        borderRadius: BorderRadius.circular(iconSize * 0.12),
+        child: ColorFiltered(
+          colorFilter: const ColorFilter.mode(
+            RoverColors.cream,
+            BlendMode.srcIn,
           ),
-          const SizedBox(width: 2),
-          const Text(
-            '',
-            style: TextStyle(
-              color: RoverColors.cream,
-              fontSize: 25,
-              fontWeight: FontWeight.bold,
-              letterSpacing: 0.3,
-            ),
+          child: Image.asset(
+            'assets/images/rover_logo.png',
+            width: iconSize,
+            height: iconSize,
+            fit: BoxFit.cover,
+            semanticLabel: 'Rover logo',
           ),
-        ],
+        ),
       ),
     );
   }
